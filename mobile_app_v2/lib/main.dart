@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_app_v2/ui/loggin_user.dart';
+import 'package:mobile_app_v2/ui/register_user.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,10 +15,15 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Flutter Demo',
       theme: ThemeData(
-       
+      
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: LogginUser()
+      initialRoute: '/',
+      routes: {
+        '/':(context) => const LogginUser(),
+        '/second': (context) => const RegisterUser(),
+      },
+      
     );
   }
 }

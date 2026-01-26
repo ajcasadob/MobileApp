@@ -1,10 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-class LogginUser extends StatelessWidget {
-  LogginUser({super.key});
+class LogginUser extends StatefulWidget {
+  const LogginUser({super.key});
 
+  @override
+  State<LogginUser> createState() => _LogginUserState();
+}
+
+class _LogginUserState extends State<LogginUser> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,18 +31,10 @@ class LogginUser extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 // Logo
-                Container(
+                SvgPicture.asset(
+                  'assets/images/Login.svg',
                   width: 100,
                   height: 100,
-                  decoration: BoxDecoration(
-                    color: Colors.black,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: const Icon(
-                    Icons.apartment,
-                    color: Colors.white,
-                    size: 50,
-                  ),
                 ),
                 const SizedBox(height: 32),
                 
@@ -38,7 +43,7 @@ class LogginUser extends StatelessWidget {
                   'Comunidad Vecinal',
                   style: TextStyle(
                     fontSize: 24,
-                    fontWeight: FontWeight.bold,
+                    fontWeight: FontWeight.normal,
                     color: Colors.black,
                   ),
                 ),
