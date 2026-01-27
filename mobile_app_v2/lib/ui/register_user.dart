@@ -174,7 +174,7 @@ class _RegisterUserState extends State<RegisterUser> {
                   height: 50,
                   child: ElevatedButton(
                     onPressed: () {
-                      // Lógica de registro
+                      
                       String email = _emailController.text;
                       String password = _passwordController.text;
                       String confirmPassword = _confirmPasswordController.text;
@@ -190,7 +190,7 @@ class _RegisterUserState extends State<RegisterUser> {
                         );
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Registro exitoso')),
+                          const SnackBar(content: Text('Registro completado')),
                         );
                       }
                     },
